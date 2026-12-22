@@ -1,82 +1,28 @@
-# ✈️ Airline Assistant – GenAI Capstone Project (Kaggle x Google)
+# Airline Assistant
 
-![Demo Screenshot 1](assets/demo.png)  
-![Demo Screenshot 2](assets/demo1.png)  
-![Demo Screenshot 3](assets/demo2.png)
+A chat assistant for airline customers. It answers common travel questions and collects the details needed to open a request: name, flight number, problem and email. Built as the capstone for the Google x Kaggle 5-day Generative AI course.
 
----
+![The assistant asking for a name and a flight number](assets/demo.png)
 
-## 📌 About This Project
+## What makes it a bit tricky
 
-This is a submission for the **Google x Kaggle 5-Day Generative AI Event**.
+Customers don't answer in order. Halfway through giving their details, someone will ask if they can bring their cat. The assistant has to answer that, then carry on where it stopped.
 
-Our project demonstrates how to build an interactive airline assistant using **Generative AI techniques** including:
-- **RAG (Retrieval-Augmented Generation)** for FAQ responses
-- **Embeddings-based similarity** using `text-embedding-004`
-- **Gemini 2.0 Flash** for intent classification and smart field extraction
-- **Multi-turn interaction logic** with **running state**
-- A clean **Gradio chat interface**
+For each message, Gemini first decides whether it is a question or a personal detail:
 
----
+- **A question** is compared with the FAQ using embeddings. If nothing is close enough, the assistant doesn't use a match.
+- **A detail** goes through a second call that pulls out only the useful part, so "my name is Firas" is saved as "Firas". If it can't find one, it asks again.
 
-## 🤖 What the Assistant Can Do
+![The assistant answering a question about bringing a cat, then showing the details collected so far](assets/demo2.png)
 
-The assistant interacts with users just like a real airline support agent:
+## Built with
 
-- 🧠 **Understands your input** using AI-based classification
-- 📘 **Answers travel questions** (e.g., "Can I bring a cat on the plane?")
-- 🗃️ **Differentiates between FAQ and personal information**
-- 📝 **Collects key fields**: name, flight number, issue, and email
-- 🧠 **Stores information across turns** using a persistent user state
+Gemini 2.0 Flash, `text-embedding-004`, NumPy for the similarity search, and Gradio for the chat window.
 
----
+## Run it
 
-## ⚙️ Setup Instructions (Important!)
+Open `5day.ipynb` in Kaggle, add your Gemini key under **Add-ons > Secrets** with the name `GOOGLE_API_KEY`, and run all the cells. The chat opens at the end.
 
-To run this notebook, you must add your **Google Generative AI API key**:
+## Limits
 
-1. Go to **"Add-ons" > "Secrets"** (in Kaggle)
-2. Add a new secret named:
-
-```
-GOOGLE_API_KEY
-```
-
-3. Paste your Gemini API key as the value (from https://makersuite.google.com/app/apikey)
-
----
-
-## 🧠 How It Works
-
-| Component | Description |
-|----------|-------------|
-| `text-embedding-004` | Generates vector embeddings for FAQ retrieval |
-| `cosine similarity` | Finds the best-matching FAQ question |
-| `Gemini Flash` | Classifies whether the user input is a question or a personal detail |
-| `Field extraction` | AI-based slot-filling logic (e.g., extracting names from messy input) |
-| `State tracking` | Stores each user field (name, flight, issue, email) during chat |
-| `Gradio` | Provides an interactive chatbot interface for users |
-
----
-
-## 💡 Why It Matters
-
-This project simulates how a real-world **AI-powered airline assistant** might behave — blending FAQ search with intelligent form-filling, all within a lightweight notebook.
-
-It showcases how we can combine **LLMs, embeddings, and interface tools** to build useful, responsive GenAI apps.
-
----
-
-## 📁 Files
-
-- `notebook.ipynb` – full interactive assistant
-- `assets` – demo pictures
-
-
----
-
-## 🙌 Thanks
-
-Huge thanks to **Kaggle**, **Google**, and the GenAI team for organizing the event!
-
----
+The FAQ is a short list written for the demo, and nothing is connected to a real airline system.
